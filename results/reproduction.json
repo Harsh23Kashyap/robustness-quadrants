@@ -1,0 +1,12 @@
+{
+  "recorded_at": "2026-11-30T07:04:52.765812+00:00",
+  "status": "passed",
+  "scientific_input_commit": "68a0467057b58178a0f8235eda41f69f2865cf2a",
+  "original_study_sha256": "906f8d35924af2453db04db45a518c70cb47755442f3bc83ad83d11c9618bce7",
+  "fresh_study_sha256": "380719bfddc3234595d4d6a9838949c08c133465c9a2b0bcf9c61638fd05606a",
+  "all_five_head_records_exactly_equal": true,
+  "original_outputs_preserved": true,
+  "independent_validation": "passed",
+  "replay_elapsed_seconds": 49.49603008299982,
+  "scope": "Fresh actual-image extraction and all five head fits; shared read-only acquired source/assets, new output directory. Container timestamps/runtime fields are not compared as scientific outcomes."
+}
