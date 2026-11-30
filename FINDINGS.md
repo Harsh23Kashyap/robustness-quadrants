@@ -48,7 +48,7 @@ All 507 logistic fits emitted the same two scikit-learn 1.9.1 compatibility/depr
 
 ## Application and interpretation
 
-Robustness Quadrants will let a reader inspect the four bird/background groups, compare every repeat and replay assumed deployment correlations. Its aggregate under a slider is a weighted sum of measured test-group outcomes, keeping the training label prior fixed. This is a descriptive mixture scenario, not new deployment data, a causal intervention or evidence that shortcuts have been removed.
+The locally implemented Robustness Quadrants application lets a reader inspect the four bird/background groups, compare every repeat and replay assumed deployment correlations. Its aggregate under a slider is a weighted sum of measured test-group outcomes, keeping the training label prior fixed. This is a descriptive mixture scenario, not new deployment data, a causal intervention or evidence that shortcuts have been removed.
 
 The practical result is a reproducible negative extension: the simpler native balanced procedure was stronger here despite the extension's larger tuning budget. A future study could preregister cross-fitting, different held-out group budgets or alternative regularization controls. None has run here, and this result does not establish why the extension lost.
 

@@ -1,0 +1,434 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta
+      name="description"
+      content="A real Waterbirds last-layer study: balanced DFR, two weighting controls, all five repeats and an interactive deployment-mixture explorer."
+    />
+    <meta name="theme-color" content="#1e4c7a" />
+    <title>Robustness Quadrants — the group behind the average</title>
+    <link rel="icon" href="icon.svg" type="image/svg+xml" />
+    <style id="ui-page-styles">
+      @@CSS@@;
+    </style>
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <a class="skip" href="#explorer">Skip to group explorer</a>
+    <main id="ui-content">
+      <header class="wrap" id="top">
+        <a class="brand" href="#"
+          ><svg viewBox="0 0 32 32" aria-hidden="true">
+            <path d="M16 2v28M2 16h28" />
+            <circle cx="8" cy="8" r="3" />
+            <circle cx="24" cy="24" r="3" /></svg
+          >Robustness Quadrants</a
+        >
+        <nav aria-label="Main">
+          <a href="#explorer">Explore</a><a href="#mixture">Apply</a
+          ><a href="#study">Study</a
+          ><button id="theme-toggle" aria-label="Switch to dark theme">
+            Dark theme
+          </button>
+        </nav>
+      </header>
+      <section class="wrap hero" aria-labelledby="title">
+        <div>
+          <p class="byline">A Waterbirds study by Harsh Kashyap</p>
+          <h1 id="title">Which group does<br />the average hide?</h1>
+          <p class="lede">
+            A frozen model. Four groups. A last-layer change that helps—and a
+            weighting extension that didn’t.
+          </p>
+          <a class="primary" href="#explorer"
+            >Explore the four groups <span aria-hidden="true">↗</span></a
+          >
+          <p class="small">
+            One released backbone · 5 head-selection repeats · 5,794 test images
+          </p>
+        </div>
+        <figure class="hero-figure">
+          <svg viewBox="0 0 460 350" role="img" aria-labelledby="drawing-title">
+            <title id="drawing-title">
+              Schematic: one frozen feature extractor feeds four bird and
+              background groups
+            </title>
+            <defs>
+              <pattern
+                id="water-lines"
+                width="28"
+                height="20"
+                patternUnits="userSpaceOnUse"
+              >
+                <path
+                  d="M0 12q7-5 14 0t14 0"
+                  fill="none"
+                  stroke="currentColor"
+                  opacity=".25"
+                />
+              </pattern>
+              <g id="bird">
+                <path
+                  d="M-30 2q18-24 43-8q8-11 18-6l9 7-10 4q-4 23-30 21l-28-8-13 4 11-14"
+                  fill="currentColor"
+                />
+                <path
+                  d="M-7 2q8 9 16 7"
+                  fill="none"
+                  stroke="var(--surface)"
+                  stroke-width="2"
+                />
+              </g>
+            </defs>
+            <rect
+              x="18"
+              y="18"
+              width="424"
+              height="314"
+              rx="4"
+              class="board-back"
+            />
+            <path d="M230 18v314M18 175h424" class="grid-line" />
+            <rect
+              x="231"
+              y="19"
+              width="210"
+              height="155"
+              fill="url(#water-lines)"
+            />
+            <rect
+              x="231"
+              y="176"
+              width="210"
+              height="155"
+              fill="url(#water-lines)"
+            />
+            <g class="schematic-bird" transform="translate(123 108)">
+              <use href="#bird" />
+            </g>
+            <g class="schematic-bird" transform="translate(335 108)">
+              <use href="#bird" />
+            </g>
+            <g class="schematic-bird waterbird" transform="translate(123 260)">
+              <use href="#bird" />
+            </g>
+            <g class="schematic-bird waterbird" transform="translate(335 260)">
+              <use href="#bird" />
+            </g>
+            <path d="M230 30v290" class="scan-line" />
+            <text x="34" y="48">Land background</text>
+            <text x="246" y="48">Water background</text>
+            <text x="34" y="157">Landbird</text>
+            <text x="34" y="312">Waterbird</text>
+          </svg>
+          <figcaption>
+            Schematic groups. The explorer uses actual saved predictions.
+          </figcaption>
+        </figure>
+      </section>
+      <section
+        class="wrap section"
+        id="explorer"
+        tabindex="-1"
+        aria-labelledby="explorer-title"
+      >
+        <div class="section-heading">
+          <div>
+            <p class="byline">The four-group explorer</p>
+            <h2 id="explorer-title">Look past the average.</h2>
+          </div>
+          <p>
+            Compare the original head with balanced retraining and two weighting
+            procedures.
+          </p>
+        </div>
+        <div id="loading" role="status">Loading the retained measurements…</div>
+        <div id="load-error" hidden>
+          <h3>Saved results could not load.</h3>
+          <p>Check the connection, then retry.</p>
+          <button id="retry">Retry results</button>
+        </div>
+        <div id="loaded" hidden>
+          <div
+            class="method-tabs"
+            id="methods"
+            role="group"
+            aria-label="Classifier method"
+          ></div>
+          <div class="repeat-line">
+            <span id="repeat-label">Head-selection repeat</span>
+            <div id="repeats" role="group" aria-labelledby="repeat-label"></div>
+          </div>
+          <p id="selection-status" class="sr-only" role="status"></p>
+          <div
+            id="quadrants"
+            class="quadrants"
+            aria-label="Measured accuracy by bird and background group"
+          ></div>
+          <p class="small">
+            Percentages are correct predictions within each test group. The mean
+            view averages the same five head-selection repeats.
+          </p>
+          <div class="result-strip">
+            <p>
+              <strong id="worst-value">—</strong
+              ><span id="worst-label">mean worst-group accuracy</span>
+            </p>
+            <p>
+              <strong id="adjusted-value">—</strong
+              ><span>adjusted accuracy</span>
+            </p>
+            <p id="result-note"></p>
+          </div>
+          <figure class="comparison">
+            <figcaption>
+              Worst-group and adjusted accuracy answer different questions.
+            </figcaption>
+            <div id="comparison-chart"></div>
+            <details>
+              <summary>Read the comparison as a table</summary>
+              <div
+                id="comparison-table"
+                class="table-scroll"
+                tabindex="0"
+                role="region"
+                aria-label="Method accuracy table"
+              ></div>
+            </details>
+          </figure>
+        </div>
+      </section>
+      <section
+        class="section mixture-section"
+        id="mixture"
+        aria-labelledby="mixture-title"
+      >
+        <div class="wrap">
+          <div class="section-heading">
+            <div>
+              <p class="byline">Application · deployment-mixture replay</p>
+              <h2 id="mixture-title">Change the background mix.</h2>
+            </div>
+            <p>
+              The same measured group outcomes can produce a different average
+              when their proportions change.
+            </p>
+          </div>
+          <label class="range-label" for="correlation"
+            >Assume background matches bird label in
+            <strong id="correlation-value">95%</strong> of images</label
+          ><input
+            id="correlation"
+            disabled
+            type="range"
+            min="5"
+            max="95"
+            step="1"
+            value="95"
+          />
+          <div class="tour-controls">
+            <div
+              id="presets"
+              role="group"
+              aria-label="Assumed background correlation"
+            ></div>
+            <button id="tour" disabled>Play five scenarios</button
+            ><button id="tour-reset" disabled>Reset scenarios</button>
+          </div>
+          <p id="tour-status" class="small" role="status">
+            Move the slider or choose a scenario.
+          </p>
+          <figure>
+            <figcaption>
+              Scenario accuracy, using the selected repeat and each method’s
+              retained group outcomes.
+            </figcaption>
+            <div id="mixture-chart"></div>
+            <div id="mixture-values" class="scenario-values"></div>
+          </figure>
+          <p class="boundary">
+            This reweights measured test groups while keeping the training label
+            prior fixed. It creates no new images and measures no live
+            deployment.
+          </p>
+          <details>
+            <summary>How the scenario is calculated</summary>
+            <p>
+              For each bird label, the slider assigns its matching background
+              probability r and the other background probability 1 − r. Those
+              four weights multiply the four measured accuracies. The original
+              training label proportions stay fixed. This is a descriptive
+              scenario, not a causal intervention.
+            </p>
+          </details>
+        </div>
+      </section>
+      <section class="wrap section" aria-labelledby="repeats-title">
+        <div class="section-heading">
+          <div>
+            <p class="byline">All fixed repeats</p>
+            <h2 id="repeats-title">The extension didn’t win.</h2>
+          </div>
+          <p>
+            Adaptive weighting lost to balanced DFR in every retained
+            head-selection repeat. Nothing was dropped.
+          </p>
+        </div>
+        <figure>
+          <figcaption>
+            Worst-group test accuracy across five head-selection seeds; these
+            share one backbone and dataset.
+          </figcaption>
+          <div id="repeat-chart"></div>
+          <details>
+            <summary>Read every repeat</summary>
+            <div
+              id="repeat-table"
+              class="table-scroll"
+              tabindex="0"
+              role="region"
+              aria-label="Every repeat accuracy"
+            ></div>
+          </details>
+        </figure>
+      </section>
+      <section class="wrap section" aria-labelledby="selection-title">
+        <h2 id="selection-title">Inspect the selection.</h2>
+        <details>
+          <summary>Open the validation candidate ledger</summary>
+          <p id="candidate-note"></p>
+          <div
+            id="candidate-methods"
+            class="chips"
+            role="group"
+            aria-label="Validation candidate procedure"
+          ></div>
+          <p id="candidate-choice"></p>
+          <div
+            id="candidate-table"
+            class="table-scroll"
+            tabindex="0"
+            role="region"
+            aria-label="All validation candidates"
+          ></div>
+          <p class="small">
+            These are held-out tuning scores, not test scores for every
+            candidate. Only the selected procedure was refitted for final test
+            evaluation.
+          </p>
+        </details>
+      </section>
+      <section class="wrap section" aria-labelledby="pairs-title">
+        <div class="section-heading">
+          <div>
+            <p class="byline">Inspect the application’s inputs</p>
+            <h2 id="pairs-title" tabindex="-1">Which predictions changed?</h2>
+          </div>
+          <p>
+            Compare DFR and adaptive predictions on actual retained test rows.
+            Original images stay outside this site.
+          </p>
+        </div>
+        <p id="pair-repeat-note" class="small"></p>
+        <div
+          id="pair-groups"
+          class="chips"
+          role="group"
+          aria-label="Filter paired predictions by group"
+        ></div>
+        <div
+          id="pair-filters"
+          class="chips"
+          role="group"
+          aria-label="Filter paired predictions by outcome"
+        ></div>
+        <p id="pair-count" role="status"></p>
+        <div
+          id="pair-table"
+          class="table-scroll"
+          tabindex="0"
+          role="region"
+          aria-label="Paired test predictions"
+        ></div>
+        <div class="pager">
+          <button id="previous" disabled>Previous rows</button
+          ><span id="page-status"></span
+          ><button id="next" disabled>Next rows</button>
+        </div>
+      </section>
+      <section class="wrap section study" id="study">
+        <div class="section-heading">
+          <div>
+            <p class="byline">Research record</p>
+            <h2>A negative extension,<br />a reproducible result.</h2>
+          </div>
+          <p>
+            The native balanced procedure was stronger here, despite the
+            extension’s larger tuning budget.
+          </p>
+        </div>
+        <div class="study-columns">
+          <div>
+            <h3>What was extended</h3>
+            <p>
+              A 35-candidate frequency-weighted control and a 35-candidate
+              adaptive weighting procedure, compared with the released DFR
+              functions and original head.
+            </p>
+          </div>
+          <div>
+            <h3>What the check covers</h3>
+            <p>
+              A separately written checker reconstructs predictions, candidate
+              selections, source identities, split separation and mixture
+              calculations. All five repeats passed.
+            </p>
+          </div>
+          <div>
+            <h3>What this doesn’t establish</h3>
+            <p>
+              One backbone and one dataset cannot establish broad superiority,
+              explain why weighting lost, or eliminate ImageNet/CUB overlap.
+            </p>
+          </div>
+        </div>
+        <details>
+          <summary>Protocol, warnings and attribution</summary>
+          <p>
+            The scientific inputs were committed before real-image inference.
+            DFR retains the released-code 20-retrain setting; the paper
+            describes 10. Both weighted methods see the same validation split
+            and candidate budget. All 507 fits retain their compatibility
+            notices; no convergence warning or fit exception occurred. Full
+            reading, solver checks and limitations are in the findings.
+          </p>
+          <p>
+            Based on Kirichenko, Izmailov and Wilson’s ICLR 2023 DFR work. The
+            adaptive implementation is group-DRO-inspired, not a new-algorithm
+            claim. Dataset images, checkpoint and feature arrays are not
+            redistributed.
+          </p>
+          <p>
+            <a href="FINDINGS.md">Full findings</a> ·
+            <a href="PROTOCOL.md">Prospective protocol</a> ·
+            <a href="https://arxiv.org/abs/2204.02937">Central paper</a> ·
+            <a href="data.json" download>Download displayed measurements</a>
+          </p>
+        </details>
+      </section>
+      <footer class="wrap">
+        <p>Built by Harsh Kashyap with Codex assistance.</p>
+        <p>
+          <a href="https://github.com/Harsh23Kashyap/robustness-quadrants"
+            >Code and retained results</a
+          >
+          · <a href="QUALITY.md">Quality record</a> ·
+          <a href="THIRD_PARTY_NOTICES.md">Credits</a>
+        </p>
+      </footer>
+    </main>
+    @@EDITOR@@
+  </body>
+</html>
