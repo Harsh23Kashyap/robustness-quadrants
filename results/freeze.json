@@ -1,0 +1,75 @@
+{
+  "sealed_at": "2026-11-30T06:38:05.641571+00:00",
+  "input_commit": "68a0467057b58178a0f8235eda41f69f2865cf2a",
+  "files": [
+    {
+      "path": "PROTOCOL.md",
+      "sha256": "0bbd5ca852e48d592b5b8d12366435eb7832e6d9728c1fb7de8a076260f59b96"
+    },
+    {
+      "path": "data/image-manifest.json",
+      "sha256": "371c3fd82dedfb00dddf1525938bdb4f37562dd0f33eda2fbd569ae4fa1d407a"
+    },
+    {
+      "path": "data/input-identity.json",
+      "sha256": "f4ee03a3f3876f89c8145da41acaa32e8b72a4a1c588dc0ad194a863fb6fd7ab"
+    },
+    {
+      "path": "requirements-lock.txt",
+      "sha256": "9ec5c60ce9502474e2da282f7667a44e24429cd03993ac5499b8ef18cd835547"
+    },
+    {
+      "path": "scripts/prepare_data.py",
+      "sha256": "bfc9505482915f28c5e30e27f8858b96c9f0ad679bb5e044bfe04f8d9f09dc85"
+    },
+    {
+      "path": "scripts/run.py",
+      "sha256": "51178ee06d73638229368ffb5dca28967789c17718d5d02a354237530b4b203b"
+    },
+    {
+      "path": "scripts/seal.py",
+      "sha256": "4fd77ef70936b4b9d24395e376d36bce8faf032bb906237ced9f7b4bb4447b1e"
+    },
+    {
+      "path": "scripts/validate.py",
+      "sha256": "012d25e42dfd9296362c592efbac5ee5ea48bf39fd1a100f2144b60940195bc3"
+    },
+    {
+      "path": "src/features.py",
+      "sha256": "22fc54d93817fdef0f7bbb1770fee5e75bb0a32f355977499545290818a73136"
+    },
+    {
+      "path": "src/heads.py",
+      "sha256": "943b24a8e59d21cdfd0ad929d8316904495f64d39b2e4236cfebde0690940e86"
+    },
+    {
+      "path": "tests/test_data_paths.py",
+      "sha256": "9c4c9e30fe9abc99c2465c7e15ac8753360894d70093db7cf8bc4e3745a545ba"
+    },
+    {
+      "path": "tests/test_heads.py",
+      "sha256": "ef13e3bcc474196732b59834f1ec8bb5650cfa56ec8fa8afae362b4f98c86257"
+    },
+    {
+      "path": "tests/test_native_capture.py",
+      "sha256": "d4f40b1d293d2d33e45d712e89d42383f17f57e4f2b7c64bd1ae96cb90ea95a8"
+    },
+    {
+      "path": "tests/test_validator.py",
+      "sha256": "3c95fac64a973c929c2f1b5498d38d04dbb720c8943af4b2d4e18e473f7c9fee"
+    },
+    {
+      "path": "vendor/dfr/LICENSE",
+      "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+    },
+    {
+      "path": "vendor/dfr/ORIGIN.json",
+      "sha256": "8c131d49db5e3be83fd44b5d77003975f7ae5a667c6a2d21905681b963e6a852"
+    },
+    {
+      "path": "vendor/dfr/native.py",
+      "sha256": "fd6712bbb01c109e23d825a1b95d9c3c2a9910fe3be2c39d46fde5c1e6912d67"
+    }
+  ],
+  "scored_run_before_seal": false
+}

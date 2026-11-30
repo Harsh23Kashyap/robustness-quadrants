@@ -1,0 +1,32 @@
+{
+  "status": "passed",
+  "producer_imports": false,
+  "records": 5,
+  "test_rows": 5794,
+  "val_rows": 1199,
+  "study_sha256": "906f8d35924af2453db04db45a518c70cb47755442f3bc83ad83d11c9618bce7",
+  "means": {
+    "erm": {
+      "worst": 0.6869158878504673,
+      "adjusted": 0.980083369809984,
+      "uniform": 0.9080082844321712
+    },
+    "dfr": {
+      "worst": 0.9261682242990654,
+      "adjusted": 0.9520054230265454,
+      "uniform": 0.9455988954090438
+    },
+    "weighted": {
+      "worst": 0.9018691588785046,
+      "adjusted": 0.9493168578798018,
+      "uniform": 0.9462892647566449
+    },
+    "adaptive": {
+      "worst": 0.8928348909657322,
+      "adjusted": 0.9503900427865692,
+      "uniform": 0.949326889886089
+    }
+  },
+  "engineering_target_met": false,
+  "scope": "Independent coefficient/logit/selection/metric/mixture reconstruction; exact source-body and sealed-file checks. Does not independently retrain the backbone or prove optimizer convergence."
+}
