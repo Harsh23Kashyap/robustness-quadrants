@@ -1,0 +1,24 @@
+{
+  "archive_sha256": "395444bbd7ca02036173877d72f9e818031e577d44b79e0fda7794c5e0072cc4",
+  "archive_bytes": 489289072,
+  "metadata_sha256": "2f023b9dc371f6fbb82c7cb810ff0f03e19c54c8055a2e37517ae7bb56644362",
+  "rows": 11788,
+  "split_group_counts": {
+    "2/3": 642,
+    "0/3": 1057,
+    "2/2": 642,
+    "1/3": 133,
+    "1/2": 133,
+    "0/2": 56,
+    "2/0": 2255,
+    "2/1": 2255,
+    "1/0": 467,
+    "0/0": 3498,
+    "0/1": 184,
+    "1/1": 466
+  },
+  "source": "https://huggingface.co/datasets/pangwei/wilds-waterbirds/resolve/9df26fc8b17c3e54650b0ee634ab2d7804c638f1/waterbirds_v1.0.tar.gz",
+  "checkpoint_sha256": "f4e7f964cb480402020b7dc384febf21c88353e253f49ffca97c5b975a7cf444",
+  "checkpoint_bytes": 94365249,
+  "image_manifest_sha256": "371c3fd82dedfb00dddf1525938bdb4f37562dd0f33eda2fbd569ae4fa1d407a"
+}

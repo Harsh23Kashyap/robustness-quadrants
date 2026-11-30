@@ -1,0 +1,11 @@
+{
+  "repository": "https://github.com/izmailovpavel/spurious_feature_learning",
+  "commit": "1a25a2f509ba59e6a3b3d44a7c58a5b9372ab1a0",
+  "source_path": "sources/spurious_feature_learning/dfr_evaluate_spurious.py",
+  "source_sha256": "ae6dd0daacd988c5916e6b43cbc4a7b0df72a4cda8480fb1fbc94885c569dcab",
+  "functions": [
+    "dfr_on_validation_tune",
+    "dfr_on_validation_eval"
+  ],
+  "scope": "Exact unchanged AST bodies; import preamble restricted to dependencies required by the two functions. CLI/model/data/provider imports excluded."
+}
