@@ -1,0 +1,14 @@
+{
+  "baseline": "2805367321b2467f7b04b42aa3701155531cccba",
+  "workflow": ".github/workflows/pages.yml",
+  "files": {
+    "README.md": {
+      "before": "b79c51950f320a87d4e1d6846803a542c79e65477dfb3d9ebd70aa2c0fb2f2f1",
+      "after": "e58e7ffa5cee2e6bfa48443019f6854c4eda297e83b4236ef3812fcdcd03b186"
+    },
+    "website/template.html": {
+      "before": "4b7dea87ff8ee9ca586671e0095a9060b32564e73e9f98466b20c5d68b218fb6",
+      "after": "13358cb12a500e2eeed04a6f02ae812f331f9d3a9f48fc1fb1e72e8477eccde3"
+    }
+  }
+}
