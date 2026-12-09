@@ -14,7 +14,7 @@ Run `python website/build.py`, `python website/check_projection.py`, then serve 
 
 Scientific input68a0467057b58178a0f8235eda41f69f2865cf2a and results/freeze.json precede first real-image inference. The first runner refuses overwrite. Nine authored fixtures passed before sealing. Original study, warnings and independent validation remain unchanged. Scientific reproduction requires separately acquiring the exact restricted dataset/checkpoint and installed dependencies; the original study files should be retained before any separately recorded fresh replay.
 
-The checker reconstructs saved logits, validation choices and metrics without importing producer/vendor functions. It does not independently retrain the backbone or certify optimizer convergence. The website checker separately verifies each projected record. Source/licence details are in THIRD_PARTY_NOTICES.md. Developed by Harsh Kashyap with Codex assistance.
+The checker reconstructs saved logits, validation choices and metrics without importing producer/vendor functions. It does not independently retrain the backbone or certify optimizer convergence. The website checker separately verifies each projected record. Source/licence details are in THIRD_PARTY_NOTICES.md. Developed by Harsh Kashyap.
 
 ## Acquire inputs and replay safely
 
