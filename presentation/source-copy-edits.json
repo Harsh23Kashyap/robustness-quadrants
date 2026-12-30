@@ -1,14 +1,22 @@
 {
-  "baseline": "2805367321b2467f7b04b42aa3701155531cccba",
+  "baseline": "6973b99e4a312965e99d7b1c2f4c1533ae41c4b8",
   "workflow": ".github/workflows/pages.yml",
   "files": {
     "README.md": {
-      "before": "b79c51950f320a87d4e1d6846803a542c79e65477dfb3d9ebd70aa2c0fb2f2f1",
-      "after": "e58e7ffa5cee2e6bfa48443019f6854c4eda297e83b4236ef3812fcdcd03b186"
+      "before": "e58e7ffa5cee2e6bfa48443019f6854c4eda297e83b4236ef3812fcdcd03b186",
+      "after": "c91ae6fd818f0609b9feff7312561f5e9fab17ae2c00ac984e0e520af9596e0e"
     },
-    "website/template.html": {
-      "before": "4b7dea87ff8ee9ca586671e0095a9060b32564e73e9f98466b20c5d68b218fb6",
-      "after": "13358cb12a500e2eeed04a6f02ae812f331f9d3a9f48fc1fb1e72e8477eccde3"
+    "FINDINGS.md": {
+      "before": "3d3242cfcbf4b8d168926bb45ae30b6b19731a2a883f9017b8c2d0741b51ad0c",
+      "after": "f8faba5ba76ed2b5383ab856b224f82ccf6228e940db2f9187ee8c9db6a9464b"
+    },
+    "QUALITY.md": {
+      "before": "1a954a358dc966aba72c018960fbfcb6b471fffc1047f1e651872b06824702ac",
+      "after": "a072fab2596d81d81eb24b63e7b4b1797a626629a9cb2946e7c341a624fe8482"
+    },
+    "website/UI-REVIEW.md": {
+      "before": "9ef7d5b4d14f1c45763792c20598a1348d753dcd71e04e99190b43c7868a1c42",
+      "after": "fb0c71fbd749ea2777f93427439a009884414704d7e7e93eb5c05ea9dca7315e"
     }
   }
 }
