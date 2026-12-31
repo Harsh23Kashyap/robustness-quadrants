@@ -67,6 +67,8 @@ def main():
     changes=[]
     for path in sorted(root.rglob('*.html')):
         old=path.read_text();new=CopyEditor(old).edited()
+        # Announce the named chart container as a group.
+        new = re.sub(r'(<div\b[^>]*\bid="quadrants")(?![^>]*\brole=)', r'\1 role="group"', new)
         if new!=old:
             changes.append({'path':str(path.relative_to(root)),'before':digest(path),'after':hashlib.sha256(new.encode()).hexdigest()})
             path.write_text(new)
